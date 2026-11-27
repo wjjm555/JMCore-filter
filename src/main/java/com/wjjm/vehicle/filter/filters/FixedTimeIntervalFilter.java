@@ -24,7 +24,10 @@ public class FixedTimeIntervalFilter<F> extends Filter<F> {
 
     private volatile boolean stopped = false;
 
-    private final Runnable task = () -> eligible(f);
+    private final Runnable task = () -> {
+        if (stopped) return;
+        eligible(f);
+    };
 
     public FixedTimeIntervalFilter(long intervalMs) {
         this(0, intervalMs);

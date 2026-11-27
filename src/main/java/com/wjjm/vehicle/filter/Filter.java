@@ -10,7 +10,7 @@ import java.util.concurrent.CopyOnWriteArrayList;
  */
 public abstract class Filter<F> {
 
-    private List<FilterListener<F>> filterListenerList;
+    private final List<FilterListener<F>> filterListenerList = new CopyOnWriteArrayList<>();
 
     private FilterListener<F> filterListener;
 
@@ -20,10 +20,9 @@ public abstract class Filter<F> {
 
     protected final void eligible(F f) {
         if (filterListener != null) filterListener.onEligible(f);
-        if (filterListenerList != null)
-            for (FilterListener<F> listener : filterListenerList) {
-                if (listener != null) listener.onEligible(f);
-            }
+        for (FilterListener<F> listener : filterListenerList) {
+            if (listener != null) listener.onEligible(f);
+        }
     }
 
     public final void setFilterListener(FilterListener<F> listener) {
@@ -31,18 +30,17 @@ public abstract class Filter<F> {
     }
 
     public final void addFilterListener(FilterListener<F> listener) {
-        if (filterListenerList == null) filterListenerList = new CopyOnWriteArrayList<>();
         filterListenerList.add(listener);
     }
 
     public final void removeFilterListener(FilterListener<F> listener) {
-        if (filterListenerList != null) filterListenerList.remove(listener);
+        filterListenerList.remove(listener);
         if (this.filterListener == listener) filterListener = null;
     }
 
     public final void clearFilterListener() {
         this.filterListener = null;
-        if (filterListenerList != null) filterListenerList.clear();
+        filterListenerList.clear();
     }
 
     public interface FilterListener<F> {
