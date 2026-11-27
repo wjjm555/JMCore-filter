@@ -43,7 +43,7 @@ afterEvaluate {
             release(MavenPublication) {
                 from components.release
                 groupId = 'com.github.wjjm555'
-                artifactId = 'WJCore-filter'
+                artifactId = 'JMCore-filter'
                 version = '1.0.0'
             }
         }

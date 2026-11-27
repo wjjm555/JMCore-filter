@@ -1,10 +1,10 @@
-# WJCore · filter
+# JMCore · filter
 
 English | [中文](README.md)
 
 ## 1. About the Series
 
-**WJCore** is a series of open-source Android / Java framework libraries, unified under the `com.wjjm.vehicle` namespace and released under the Apache License 2.0. Each module has a single responsibility and is loosely coupled; you can depend on them individually.
+**JMCore** is a series of open-source Android / Java framework libraries, unified under the `com.wjjm.vehicle` namespace and released under the Apache License 2.0. Each module has a single responsibility and is loosely coupled; you can depend on them individually.
 
 | Module | Description |
 | --- | --- |
